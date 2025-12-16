@@ -1,0 +1,224 @@
+/* ======================= */
+/*   DESKTOP - ESTRUCTURA  */
+/* ======================= */
+
+.header {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  margin: 0 auto;
+  border-radius: 0 0 16px 16px;
+  background: rgba(26, 31, 46, 0.121);
+  backdrop-filter: blur(120px) saturate(160%);
+  -webkit-backdrop-filter: blur(120px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  /* Mantiene sticky del desktop */
+  position: sticky;
+  top: 0;
+  z-index: 3100;
+}
+
+/* ESTE contenedor iguala EXACTAMENTE el ancho del dashboard */
+.headerInner {
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  
+}
+
+.title {
+  margin: 0;
+  padding: 0 2rem;
+  color: #e8e8e8; /* para que combine con el fondo glass */
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+/* CAMPANA */
+.rightSection {
+  margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bellIcon {
+  width: 26px;
+  height: 26px;
+  transition: fill 0.25s ease, opacity 0.2s ease;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.bellIcon:hover {
+  opacity: 1;
+}
+
+.popup {
+  position: absolute;
+  top: 4.5rem;
+  right: 0;
+  width: 26rem;
+  padding: 1.8rem;
+  background: rgba(26, 31, 46, 0.85);
+  border-radius: 16px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+/* MENÚ HAMBURGUESA */
+.hamburger {
+  display: none;
+}
+
+/* ======================= */
+/*     CAMPANA + POPUP     */
+/* ======================= */
+
+.rightSection {
+  margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bellIcon {
+  width: 26px;
+  height: 26px;
+  transition: fill 0.25s ease, opacity 0.2s ease;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.bellIcon:hover {
+  opacity: 1;
+}
+
+.popup {
+  position: absolute;
+  top: 4.5rem;
+  right: 0;
+  width: 26rem;
+  padding: 1.8rem;
+  background: rgba(26, 31, 46, 0.85);
+  border-radius: 16px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+.popupTitle {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #e8e8e8;
+  margin-bottom: 1rem;
+}
+
+.noNotifications {
+  font-size: 1.3rem;
+  color: #bbb;
+}
+
+
+/* ======================= */
+/*     MENÚ HAMBURGUESA    */
+/* ======================= */
+
+.hamburger {
+  display: none;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #ffffff;
+  background-color: #1a1f2e;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+
+/* ======================= */
+/*       RESPONSIVE        */
+/* ======================= */
+
+@media (max-width: 768px) {
+  /* Recuperamos tu header fijo original */
+  .header {
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 0 30px 30px;
+    background: rgba(26, 31, 46, 0.6);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    height: 8rem;
+    position: fixed;
+    width: 100%;
+    z-index: 3000;
+    top: 0;
+    left: 0;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .headerInner {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 2rem;
+    color: #e8e8e8;
+    margin-left: 5rem;
+    padding-top: 1.6rem;
+  }
+
+  .hamburger {
+    position: fixed;
+    top: 1.6rem;
+    left: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    background: rgba(26, 31, 46, 0.6);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 3100;
+  }
+
+  .rightSection {
+    margin-right: 2rem;
+    margin-top: 1rem;
+  }
+
+  .bellIcon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .popup {
+    top: 3.5rem;
+    right: -1rem;
+    width: 22rem;
+    padding: 1.5rem;
+  }
+}

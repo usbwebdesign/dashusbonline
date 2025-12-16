@@ -1,0 +1,68 @@
+.SubPagina {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  min-height: 100%;
+  color: #fff;
+  padding: 30px 20px;
+  animation: slideIn 0.35s ease forwards;
+  z-index: 20;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.BotonVolver {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.25s ease;
+}
+
+.BotonVolver:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.Titulo {
+  font-size: 22px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.Lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Item {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.Fecha {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.Detalles {
+  font-size: 15px;
+  margin-top: 4px;
+}

@@ -1,0 +1,652 @@
+/* ===========================
+   ESTRUCTURA GENERAL
+=========================== */
+
+.pageBg {
+  min-height: 100vh;
+  max-width: 1100px;
+  padding: 40px 0;
+  margin: 0 auto;
+}
+
+.topRow {
+  width: 100%;
+  margin: 0 auto 30px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===========================
+   CONTAINER — LIQUID GLASS
+=========================== */
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  height: 500px;
+  margin: 40px auto;
+  padding: 2rem;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  /* Fondo tipo vidrio */
+  background: linear-gradient(
+    135deg,
+    rgba(10, 14, 59, 0.55) 0%,
+    rgba(15, 18, 60, 0.35) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+
+  /* Sombras para profundidad */
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(255, 255, 255, 0.04);
+
+  text-align: center;
+  color: white;
+}
+
+/* Borde degradado animado */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(180, 200, 255, 0.15),
+    rgba(104, 104, 104, 0.35)
+  );
+  background-size: 200% 200%;
+  animation: containerGlow 8s ease-in-out infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Reflejo inferior interno */
+.container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(
+    to top,
+    rgba(119, 119, 119, 0.15),
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  filter: blur(14px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Animación */
+@keyframes containerGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.container .textVolver {
+  color: white;
+  text-decoration: none;
+  margin: 0;
+}
+
+/* ===========================
+   LISTA Y ELEMENTOS
+=========================== */
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+  color: white;
+}
+
+/* Contenedor que mantiene las líneas verticales */
+.listWrapper {
+  position: relative;
+}
+
+/* ===========================
+   GRID BASE — 3 columnas reales
+=========================== */
+
+.headerRow,
+.listItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+/* Header */
+.headerRow {
+  border-bottom: 1px solid #4e4e4e;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: rgb(225, 225, 225);
+}
+
+.headerRow > * {
+  min-width: 0;
+}
+
+/* Items */
+.listItem {
+  padding: 10px;
+  border-bottom: 1px solid #4e4e4e;
+  color: #8a8a8a;
+}
+
+.listItem > * {
+  min-width: 0;
+}
+
+/* ===========================
+   🔵 COLUMNA NOMBRE
+=========================== */
+
+.ContNombre {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.icnPerfil {
+  width: 40px;
+  height: 40px;
+  background-color: #0070f3;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.NombrePerfil {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.NombreDoctorado {
+  color: #d2d2d2;
+  margin-top: 0.5rem;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.TexRoles {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block; /* o inline-block */
+  color: #d2d2d2;
+}
+
+
+/* LINKS */
+.listItem a {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ===========================
+    LÍNEAS VERTICALES CONTINUAS
+=========================== */
+
+.listWrapper::before,
+.listWrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
+.listWrapper::before {
+  left: 33.33%;
+}
+.listWrapper::after {
+  left: 66.66%;
+}
+
+/* ===========================
+   FILTROS / BUSCADOR / PAGINACIÓN
+=========================== */
+
+.paginacion {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin: 0 auto;
+}
+/* ===========================
+   BOTONERA LIQUID GLASS (OSCURA)
+=========================== */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0.6rem 1rem;
+  border-radius: 40px;
+  /* Centro glass */
+  background: rgba(20, 20, 20, 0.28);
+  backdrop-filter: blur(7px) saturate(1.12) brightness(0.95);
+  -webkit-backdrop-filter: blur(7px) saturate(1.12) brightness(0.95);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+/*  Micro highlights en el borde (destellos del cristal) */
+.buttons::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  /* Pequeños destellos en zonas del borde */
+  opacity: 0.55;
+}
+
+.buttons::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.06) 60%
+  );
+  transform: skewX(-15deg);
+  opacity: 0.22;
+  pointer-events: none;
+
+}
+
+/* MICRO-SPARKLES: puntos muy pequeños en el borde para dar 'chispa' */
+.buttons .microSparkle{
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.15) 40%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  filter: blur(0.6px);
+}
+
+/* ejemplo de posicionamiento de 3 sparkles (ajusta según gusto) */
+.buttons .spark-1{ top: 6%; left: 12%; transform: translate(-50%,-50%); }
+.buttons .spark-2{ bottom: 8%; left: 50%; transform: translate(-50%,50%); }
+.buttons .spark-3{ top: 18%; right: 10%; transform: translate(50%,-50%); }
+
+.button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 50%;
+  background: #393939da;
+
+  color: white;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+/* mini-halo y borde para cada botón */
+.button::before{
+  content:"";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(13, 13, 13, 0.08), rgba(255,255,255,0.02), transparent 60%);
+  filter: blur(6px);
+  opacity: 0.95;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.button::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(7, 7, 7, 0.04) inset;
+  opacity: 0.6;
+}
+
+/* estado disabled más sutil */
+.button:disabled {
+  background: rgba(0, 0, 0, 0.35);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+
+/* Liquid Glass */
+.filterButtons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 0.5rem;
+  border-radius: 30px;
+  width: 40rem;
+  cursor: pointer;
+  background: rgba(121, 121, 121, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 14px rgba(0, 0, 0, 0.28);
+}
+
+
+.filterButtons button {
+  min-width: 90px;
+  height: 38px;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
+}
+
+.activeButton {
+  border-radius: 30px;
+  background: #0553E4;
+  color: #fff;
+  border: 0.2px solid rgba(255, 255, 255, 0.35);
+  transform: scale(1.05);
+}
+
+.buttonfltr {
+  background: none;
+  border: none;
+  color: #fff;
+  opacity: 0.6;
+}
+
+.buttonfltr:hover {
+  opacity: 1;
+}
+
+/* ===========================
+   🔵 BUSCADOR ACTUALIZADO
+=========================== */
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  height: 48px;
+}
+
+/* Icono circular */
+.searchIconStatic {
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  /* 🔵 SKIN SUTIL "REFRACTION" */
+  background: rgba(121, 121, 121, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 1.4px rgba(255, 255, 255, 0.32),
+    inset 0 0 8px rgba(255, 255, 255, 0.06),
+    0 0 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  justify-content: center;
+  color: #ffffffd7;
+  transition:
+    background 0.25s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.searchIconStatic svg {
+  width: 22px;
+  height: 22px;
+}
+
+.searchIconStatic:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Input ampliado */
+.searchInput {
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 1.4px rgba(255, 255, 255, 0.32),
+    inset 0 0 8px rgba(255, 255, 255, 0.06),
+    0 0 18px rgba(0, 0, 0, 0.35);
+  border: none;
+  outline: none;
+  width: 260px;
+  color: #fff;
+  padding: 12px 16px;
+  font-size: 15px;
+  border-radius: 30px;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    background 0.25s ease,
+    opacity 0.25s ease,
+    width 0.25s ease;
+}
+
+.searchInput.open {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(121, 121, 121, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0 1.4px rgba(255, 255, 255, 0.32),
+    inset 0 0 8px rgba(255, 255, 255, 0.06),
+    0 0 18px rgba(0, 0, 0, 0.35);
+  width: 300px;
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.692);
+}
+
+/* Botón de cerrar (se mantiene igual) */
+.closeSearch {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.closeSearch.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===========================
+   🔵 RESPONSIVE GRID COMPLETO
+=========================== */
+@media (max-width: 900px) {
+  .headerRow,
+  .listItem {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Nombre más ancho, rol más pequeño */
+    grid-auto-rows: auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* La columna "Estado" ocupa toda la fila */
+  .listItem .Estado,
+  .headerRow .Estado {
+    grid-column: 1 / -1;
+  }
+
+  /* Ajuste de vertical lines */
+  .listWrapper::before {
+    left: 66%; /* Ajustado según las dos columnas */
+  }
+  .listWrapper::after {
+    display: none;
+  }
+}
+
+
+/* ===========================
+   MOBILE (max-width: 480px)
+=========================== */
+
+@media (max-width: 480px) {
+  .headerRow,
+  .listItem {
+    display: grid;
+    grid-template-columns: 1fr; /* Una sola columna */
+    grid-auto-rows: auto;
+    gap: 6px;
+    align-items: start;
+  }
+
+  /* Cada celda ocupa toda la fila y se alinea a la izquierda */
+  .headerRow span,
+  .listItem .ContNombre,
+  .listItem .TexRoles,
+  .listItem .Estado {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  /* Ocultar líneas verticales */
+  .listWrapper::before,
+  .listWrapper::after {
+    display: none;
+  }
+
+  /* Espaciado vertical uniforme */
+  .listItem {
+    padding: 8px 0;
+  }
+}
+
+
+/* ===========================
+   EXTRA MOBILE (max-width: 576px)
+=========================== */
+
+@media (max-width: 576px) {
+  .container {
+    max-width: 100%;
+    height: auto; /* mejor usar auto para adaptarse al contenido */
+    margin: 20px auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(24, 23, 105, 0.35);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+
+  .topRow {
+    width: 100%; /* ocupa casi todo el ancho */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+
+  .filterButtons {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding: 0.5rem;
+    border-radius: 30px;
+    width: 100%;
+    cursor: pointer;
+    background: rgba(157, 157, 157, 0.148);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+ .filterButtons button {
+    flex: 1 1 0;     /* cada botón crece igual, ocupa el espacio restante */
+    min-width: 0;    /* evita overflow del texto */
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+  }
+}

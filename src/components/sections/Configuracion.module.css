@@ -1,0 +1,336 @@
+/* Wrapper */
+.configWrapper {
+  padding: 28px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  font-family: Inter, system-ui;
+}
+
+.title {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.lead {
+  margin-bottom: 20px;
+  color: rgba(255,255,255,0.75);
+}
+
+/* Layout */
+.layoutWrapper {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+.avatarColumn,
+.dataColumn {
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- PANEL LIQUID GLASS ---------- */
+.panelCard {
+  position: relative;
+  width: 100%;
+  padding: 2rem 3.5rem;
+  border-radius: 30px;
+
+  /* degradado líquido */
+  background: linear-gradient(
+    135deg,
+    rgba(17, 21, 60, 0.55) 0%,
+    rgba(15, 18, 60, 0.35) 100%
+  );
+
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(26px) saturate(165%) contrast(108%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%) contrast(108%);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.45),
+    inset 0 0 22px rgba(255,255,255,0.04);
+
+  transition: 0.3s ease;
+  overflow: hidden;
+}
+
+/* Borde líquido animado */
+.panelCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+
+  background: linear-gradient(
+    140deg,
+    rgba(255,255,255,0.35) 0%,
+    rgba(160,180,255,0.15) 45%,
+    rgba(80,80,80,0.32) 100%
+  );
+
+  background-size: 220% 220%;
+  animation: liquidBorder 9s ease-in-out infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Reflejo inferior suave */
+.panelCard::after {
+  content: "";
+  position: absolute;
+  bottom: -4%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(
+    to top,
+    rgba(170,170,170,0.12),
+    rgba(255,255,255,0.04),
+    transparent
+  );
+  filter: blur(12px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cardTitle {
+  margin-bottom: 18px;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+/* ----------- AVATAR ----------- */
+/* Avatar limpio sin panel ni fondo */
+.avatarWrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.avatar {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.25);
+}
+
+/* Botón editar */
+.avatarEditBtn {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.avatarEditBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fileInput {
+  display: none;
+}
+
+/* ----------- DATOS ESTÁTICOS ----------- */
+
+.staticRow {
+  
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.staticLabel {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+}
+
+.staticValue {
+  font-size: 18px;
+  opacity: 0.85;
+  color: white;
+}
+
+.staticRow:last-child {
+  border-bottom: none;
+}
+
+/* ---------- ANIMACIONES ---------- */
+
+@keyframes liquidBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* =============================== */
+/*            RESPONSIVE           */
+/* =============================== */
+
+/* Tablets grandes y laptops chicas */
+@media (max-width: 1024px) {
+  .avatarWrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 220px;
+  }
+
+  .panelCard {
+    padding: 1.8rem 2.4rem;
+  }
+
+  .avatarColumn,
+  .dataColumn {
+    width: 90%;
+  }
+}
+
+/* Tablets verticales */
+@media (max-width: 768px) {
+  .layoutWrapper {
+    margin-top: 5rem;
+    gap: 18px;
+  }
+
+  .avatarWrapper {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 2.2rem;
+  }
+
+  .avatar {
+    width: 200px;
+    height: 200px;
+  }
+
+  .panelCard {
+    padding: 1.5rem 2rem;
+    border-radius: 24px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+  }
+
+  .staticRow {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 480px) {
+  .configWrapper {
+    padding: 18px;
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .avatarWrapper {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 1.6rem;
+  }
+
+  .avatar {
+    width: 170px;
+    height: 170px;
+  }
+
+  .panelCard {
+    padding: 1.2rem 1.4rem;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .cardTitle {
+    font-size: 20px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .staticRow {
+    padding: 10px 0;
+  }
+
+  .staticLabel {
+    font-size: 14px;
+  }
+
+
+  .staticValue {
+    font-size: 15px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+    .configWrapper {
+    text-align: center;
+  }
+  .avatarWrapper {
+    width: 150px;
+    height: 150px;
+    text-align: center;
+  }
+    .staticRow {
+    padding: 10px 0;
+    text-align: center;
+  }
+  .panelCard{
+    text-align: center;
+  }
+
+  .avatar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .panelCard {
+    padding: 1rem 1.2rem;
+  }
+}

@@ -1,0 +1,39 @@
+.inicio {
+  padding: 1rem 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10rem;
+}
+
+.loginCardWrapper {
+  margin-top: 5rem;
+}
+
+.cardsRow {
+  margin-top: 2rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.cardColumn {
+  flex: 1 1 500px;
+  display: flex;
+}
+
+.rowSection {
+  display: flex;
+  justify-content: flex-start;
+  gap: 2rem;
+  margin-top: 2rem;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+  .rowSection {
+    flex-wrap: wrap;
+  }
+}

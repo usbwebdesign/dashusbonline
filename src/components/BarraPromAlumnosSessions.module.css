@@ -1,0 +1,85 @@
+.card {
+  position: relative;
+  height: 45vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 14, 59, 0.55) 0%,
+    rgba(15, 18, 60, 0.35) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #5d5d61;
+  overflow: hidden;
+  padding: 5rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(180, 200, 255, 0.15) 45%,
+    rgba(104, 104, 104, 0.35) 100%
+  );
+  background-size: 200% 200%;
+  animation: borderGlow 8s ease-in-out infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+}
+
+.header h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #dcdcdc;
+}
+
+
+.chartContainer {
+  position: relative;
+  margin-top: 5rem;
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media screen and (max-width: 1440px) {
+  .card {
+    width: 100%;
+    height: 55vh;
+    text-align: center;
+  }
+}

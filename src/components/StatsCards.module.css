@@ -1,0 +1,126 @@
+/* Contenedor de cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Card base */
+.card {
+  width: 100%;
+  max-width: 350px;
+  min-height: 120px;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 14, 59, 0.55) 0%,
+    rgba(15, 18, 60, 0.35) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) contrast(115%);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(255, 255, 255, 0.04);
+  border: none;
+  color: #e7ebff;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Borde degradado */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(180, 200, 255, 0.15) 45%,
+    rgba(104, 104, 104, 0.35) 100%
+  );
+  background-size: 200% 200%;
+  animation: borderGlow 8s ease-in-out infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Reflejo inferior */
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(
+    to top,
+    rgba(119, 119, 119, 0.15),
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  filter: blur(10px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Etiqueta */
+.cardLabel {
+  color: #dce1ff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  text-align: start;
+  margin-bottom: 0.5rem;
+  margin-left: 1.5rem;
+}
+
+/* Título */
+.cardTitle {
+  font-size: 42px;
+  font-weight: 700;
+  color: #ffffff;
+}
+/* Skeleton para tarjeta */
+.skeletonCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeletonCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Texto fantasma */
+.skeletonText {
+  background: rgba(255, 255, 255, 0.1);
+  color: transparent !important;
+  border-radius: 8px;
+}

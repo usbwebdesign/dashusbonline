@@ -1,0 +1,374 @@
+body{
+  margin: 0;
+}
+.pageBg {
+  min-height: 100vh;
+  background-color: #151526;
+  padding: 40px 0;
+  margin: 0;
+}
+
+.container {
+  max-width: 80%;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+
+  /* 🔥 Fondo semi-transparente */
+  background: rgba(24, 23, 105, 0.35);
+
+  /* 🔥 Difuminar lo que está atrás */
+  backdrop-filter: blur(12px);
+
+  /* Sombra opcional */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+.title {
+  font-size: 24px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.list {
+  background-color: #0a1235;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+  color: white;
+} .container .textVolver{
+  color: white;
+   text-decoration: none;
+  margin: 0;
+}
+
+.listItem {
+  padding: 10px;
+  border-bottom: 2px solid #ccc;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr; /* ⬅️ 3 columnas alineadas */
+  align-items: center;
+  color: #8A8A8A;
+} 
+.listItem .ContNombre {
+    display: flex;
+  align-items: center;
+  line-height: 1;
+  color: white;
+  
+} .NombreDoctorado{
+    color: #0371cd;
+} .TexRoles{
+    color: white;
+}
+.listItem .ContNombre .icnPerfil{
+   width: 40px;
+  height: 40px;
+  background-color: #0070f3;
+  color: white;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+display: flex;
+} .NombrePerfil{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.listItem .PerfilEstudiante{
+  width: 100px;
+  background-color: #0FC40C;
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+ 
+} .listItem .PerfilEstudiante p{
+  text-decoration: none;
+  margin: 0;
+} 
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0070f3;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+
+}
+
+.button:hover:not(:disabled) {
+  background-color: #005bb5;
+  color: white;
+}
+
+
+.searchContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.searchWrapper{
+width: 40%;
+height: auto;
+display: flex;
+margin: 0 auto;
+margin-bottom: 40px;
+}
+.searchInput {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur (10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid #27E4F5;
+} .searchIcon{
+   width: 30px;
+   height: 40px;
+   margin-left: 10px;
+  
+}
+
+.filterButtons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px
+}
+
+.button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  color: #000;
+}
+
+.activeButton {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1647A1;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+
+.headerRow { /*Cabecera de tabla de busqueda*/
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr ;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+.listItem {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    
+}
+
+.colNombre {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.colPerfil {
+    display: flex;
+    justify-content: center;
+}
+
+
+
+/* Quitar línea y heredar color del contenido */
+:global(a) {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+
+@media (max-width: 768px) {
+  /* estilos para móvil y tablet chica */
+}
+
+
+@media (max-width: 576px) {
+
+  .container {
+  max-width: 100%;
+  margin-top: -40px;
+  padding: 20px;
+  border-radius: 0px;
+
+  /* 🔥 Fondo semi-transparente */
+  background: rgba(24, 23, 105, 0.35);
+
+  /* 🔥 Difuminar lo que está atrás */
+  backdrop-filter: blur(12px);
+
+  /* Sombra opcional */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.title {
+  font-size: 20px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.list {
+  background-color: #0a1235;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+  color: white;
+} 
+.listItem {
+  padding: 10px;
+  border-bottom: 2px solid #ccc;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr; /* ⬅️ 3 columnas alineadas */
+  align-items: center;
+  color: #8A8A8A;
+} 
+.listItem .ContNombre {
+    display: flex;
+  align-items: center;
+  line-height: 1;
+  color: white;
+  
+} .NombreDoctorado{
+    color: #0371cd;
+} .TexRoles{
+    color: white;
+}
+.listItem .ContNombre .icnPerfil{
+   width: 40px;
+  height: 40px;
+  background-color: #0070f3;
+  color: white;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+display: flex;
+} .NombrePerfil{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+ 
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  padding: 0px;
+}
+
+.button {
+  width: 100px;
+  border: none;
+  border-radius: 5px;
+  background-color: #0070f3;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+}
+
+.button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+
+}
+
+.button:hover:not(:disabled) {
+  background-color: #005bb5;
+  color: white;
+}
+
+
+.searchContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.searchWrapper{
+width: 90%;
+height: auto;
+display: flex;
+margin: 0 auto;
+margin-bottom: 40px;
+}
+
+.filterButtons {
+  width: 100%;
+  background-color: red;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.button {
+  width: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  color: #000;
+}
+
+.activeButton {
+ 
+  border-radius: 10px;
+  background: #1647A1;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+}
